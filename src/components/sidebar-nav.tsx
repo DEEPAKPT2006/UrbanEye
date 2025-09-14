@@ -20,7 +20,7 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/map', icon: Map, label: 'Live Map' },
   { href: '/report', icon: Megaphone, label: 'Report Issue' },
-  { href: '/history', icon: History, label: 'History' },
+  { href: '/history', icon: History, label: 'My Issues' },
 ];
 
 export function SidebarNav() {

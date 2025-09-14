@@ -33,14 +33,14 @@ export default function HistoryPage() {
   return (
     <>
       <PageHeader
-        title="Issue History"
-        description="Track the status of all reported issues."
+        title="My Issues"
+        description="Track the status of all your reported issues."
       />
       <Card>
         <CardHeader>
-          <CardTitle>All Issues</CardTitle>
+          <CardTitle>My Reported Issues</CardTitle>
           <CardDescription>
-            A log of all issues reported by the community.
+            A log of all issues you have reported.
           </CardDescription>
         </CardHeader>
         <CardContent>

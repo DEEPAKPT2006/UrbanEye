@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, CheckCircle, Target } from 'lucide-react';
+import { ArrowRight, CheckCircle, History, Target } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -17,10 +17,15 @@ export default function HomePage() {
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
           CivicReport is your direct line to making your neighborhood a better place. Report issues, track progress, and see the impact of your contributions.
         </p>
-        <div className="mt-8 flex justify-center gap-4">
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button asChild size="lg">
             <Link href="/report">
               Report an Issue <ArrowRight className="ml-2" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href="/history">
+              <History className="mr-2" /> View My Issues
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg">
