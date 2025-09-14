@@ -24,6 +24,8 @@ export const historyData: HistoryEntry[] = [
     category: 'Potholes',
     dateReported: '2024-06-28',
     status: 'Resolved',
+    lat: 40.7128,
+    lng: -74.0060,
   },
   {
     id: 'CIV-00123',
@@ -31,6 +33,8 @@ export const historyData: HistoryEntry[] = [
     category: 'Streetlights',
     dateReported: '2024-06-27',
     status: 'In Progress',
+    lat: 40.7145,
+    lng: -74.0082,
   },
   {
     id: 'CIV-00122',
@@ -38,6 +42,8 @@ export const historyData: HistoryEntry[] = [
     category: 'Graffiti',
     dateReported: '2024-06-27',
     status: 'Pending',
+    lat: 40.7100,
+    lng: -74.0050,
   },
   {
     id: 'CIV-00121',
@@ -45,6 +51,8 @@ export const historyData: HistoryEntry[] = [
     category: 'Trash',
     dateReported: '2024-06-26',
     status: 'Resolved',
+    lat: 40.7152,
+    lng: -74.0071,
   },
   {
     id: 'CIV-00120',
@@ -52,6 +60,8 @@ export const historyData: HistoryEntry[] = [
     category: 'Broken Signals',
     dateReported: '2024-06-25',
     status: 'Resolved',
+    lat: 40.7111,
+    lng: -74.0099,
   },
 ];
 
@@ -62,6 +72,8 @@ export const nearbyIssuesData: HistoryEntry[] = [
     category: 'Sidewalks',
     dateReported: '2024-06-29',
     status: 'Pending',
+    lat: 40.7163,
+    lng: -74.0045,
   },
   {
     id: 'CIV-00119',
@@ -69,6 +81,8 @@ export const nearbyIssuesData: HistoryEntry[] = [
     category: 'Vehicles',
     dateReported: '2024-06-24',
     status: 'In Progress',
+    lat: 40.7095,
+    lng: -74.0110,
   },
   {
     id: 'CIV-00118',
@@ -76,5 +90,7 @@ export const nearbyIssuesData: HistoryEntry[] = [
     category: 'Noise',
     dateReported: '2024-06-23',
     status: 'Resolved',
+    lat: 40.7188,
+    lng: -74.0088,
   },
 ];

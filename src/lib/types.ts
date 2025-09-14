@@ -11,4 +11,6 @@ export type HistoryEntry = {
   category: string;
   dateReported: string;
   status: 'Resolved' | 'In Progress' | 'Pending';
+  lat: number;
+  lng: number;
 };
