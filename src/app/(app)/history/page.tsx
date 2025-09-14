@@ -1,0 +1,75 @@
+import { PageHeader } from '@/components/page-header';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { historyData } from '@/lib/data';
+
+export default function HistoryPage() {
+  const getStatusBadge = (status: string) => {
+    switch (status.toLowerCase()) {
+      case 'resolved':
+        return <Badge variant="secondary" className="bg-green-600/20 text-green-400">Resolved</Badge>;
+      case 'in progress':
+        return <Badge variant="secondary" className="bg-blue-600/20 text-blue-400">In Progress</Badge>;
+      case 'pending':
+        return <Badge variant="secondary" className="bg-yellow-600/20 text-yellow-400">Pending</Badge>;
+      default:
+        return <Badge variant="secondary">{status}</Badge>;
+    }
+  };
+  return (
+    <>
+      <PageHeader
+        title="Issue History"
+        description="Track the status of all reported issues."
+      />
+      <Card>
+        <CardHeader>
+          <CardTitle>All Issues</CardTitle>
+          <CardDescription>
+            A log of all issues reported by the community.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Issue ID</TableHead>
+                <TableHead>Description</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead>Date Reported</TableHead>
+                <TableHead className="text-right">Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {historyData.map((entry) => (
+                <TableRow key={entry.id}>
+                  <TableCell className="font-mono text-muted-foreground">{entry.id}</TableCell>
+                  <TableCell className="font-medium">{entry.description}</TableCell>
+                  <TableCell>{entry.category}</TableCell>
+                  <TableCell>{entry.dateReported}</TableCell>
+                  <TableCell className="text-right">
+                    {getStatusBadge(entry.status)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </>
+  );
+}

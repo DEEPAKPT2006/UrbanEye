@@ -10,6 +10,7 @@ import {
   Map,
   Megaphone,
   Trophy,
+  History,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -18,6 +19,7 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/map', icon: Map, label: 'Live Map' },
   { href: '/report', icon: Megaphone, label: 'Report Issue' },
+  { href: '/history', icon: History, label: 'History' },
   { href: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
 ];
 

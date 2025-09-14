@@ -36,7 +36,7 @@ const chartConfig = {
 
 export function ResolutionRateChart() {
   return (
-    <Card>
+    <Card className="border-0 shadow-none">
       <CardHeader>
         <CardTitle>Resolution Rate</CardTitle>
         <CardDescription>
@@ -50,7 +50,7 @@ export function ResolutionRateChart() {
               data={resolutionRateData}
               margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
             >
-              <CartesianGrid vertical={false} />
+              <CartesianGrid vertical={false} strokeDasharray="3 3" strokeOpacity={0.5} />
               <XAxis
                 dataKey="date"
                 tickLine={false}

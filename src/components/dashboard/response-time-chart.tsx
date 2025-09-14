@@ -25,13 +25,13 @@ import { responseTimeData } from '@/lib/data';
 const chartConfig = {
   time: {
     label: 'Hours',
-    color: 'hsl(var(--chart-1))',
+    color: 'hsl(var(--primary))',
   },
 };
 
 export function ResponseTimeChart() {
   return (
-    <Card>
+    <Card className="border-0 shadow-none">
       <CardHeader>
         <CardTitle>Avg. Response Time</CardTitle>
         <CardDescription>Average hours to first response by category</CardDescription>
@@ -40,7 +40,7 @@ export function ResponseTimeChart() {
         <ChartContainer config={chartConfig} className="h-64 w-full">
           <ResponsiveContainer>
             <BarChart data={responseTimeData} margin={{ top: 0, right: 0, left: -10, bottom: 0 }}>
-              <CartesianGrid vertical={false} />
+              <CartesianGrid vertical={false} strokeDasharray="3 3" strokeOpacity={0.5} />
               <XAxis
                 dataKey="category"
                 tickLine={false}
@@ -49,7 +49,7 @@ export function ResponseTimeChart() {
                 fontSize={12}
               />
               <YAxis
-                stroke="#888888"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}

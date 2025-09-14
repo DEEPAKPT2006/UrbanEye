@@ -55,11 +55,11 @@ export default function DashboardPage() {
           <StatCard key={stat.title} {...stat} />
         ))}
       </div>
-      <div className="grid gap-4 mt-8 md:grid-cols-2 lg:grid-cols-7">
-        <div className="lg:col-span-4">
+      <div className="grid gap-4 mt-8 grid-cols-1 lg:grid-cols-5">
+        <div className="lg:col-span-3">
           <ResolutionRateChart />
         </div>
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-2">
           <ResponseTimeChart />
         </div>
       </div>

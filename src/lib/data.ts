@@ -1,4 +1,4 @@
-import type { LeaderboardEntry } from './types';
+import type { HistoryEntry, LeaderboardEntry } from './types';
 
 export const responseTimeData = [
   { category: 'Potholes', time: 24 },
@@ -52,5 +52,43 @@ export const leaderboardData: LeaderboardEntry[] = [
     points: 920,
     issuesReported: 30,
     issuesResolved: 25,
+  },
+];
+
+export const historyData: HistoryEntry[] = [
+  {
+    id: 'CIV-00124',
+    description: 'Large pothole on Elm Street',
+    category: 'Potholes',
+    dateReported: '2024-06-28',
+    status: 'Resolved',
+  },
+  {
+    id: 'CIV-00123',
+    description: 'Flickering streetlight at Oak & 1st',
+    category: 'Streetlights',
+    dateReported: '2024-06-27',
+    status: 'In Progress',
+  },
+  {
+    id: 'CIV-00122',
+    description: 'Graffiti on park bench',
+    category: 'Graffiti',
+    dateReported: '2024-06-27',
+    status: 'Pending',
+  },
+  {
+    id: 'CIV-00121',
+    description: 'Overflowing trash can at bus stop',
+    category: 'Trash',
+    dateReported: '2024-06-26',
+    status: 'Resolved',
+  },
+  {
+    id: 'CIV-00120',
+    description: 'Broken pedestrian signal at Main & 3rd',
+    category: 'Broken Signals',
+    dateReported: '2024-06-25',
+    status: 'Resolved',
   },
 ];

@@ -15,3 +15,11 @@ export type LeaderboardEntry = {
   issuesReported: number;
   issuesResolved: number;
 };
+
+export type HistoryEntry = {
+  id: string;
+  description: string;
+  category: string;
+  dateReported: string;
+  status: 'Resolved' | 'In Progress' | 'Pending';
+};

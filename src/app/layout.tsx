@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { Urbanist } from 'next/font/google';
 
 export const metadata: Metadata = {
   title: 'CivicReport',
   description: 'Report and track civic issues in your community.',
 };
+
+const urbanist = Urbanist({ subsets: ['latin'], variable: '--font-urbanist' });
 
 export default function RootLayout({
   children,
@@ -13,16 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-body antialiased">
+    <html lang="en" className={`${urbanist.variable} dark`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
+      <body>
         {children}
         <Toaster />
       </body>
