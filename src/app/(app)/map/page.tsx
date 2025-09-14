@@ -5,10 +5,10 @@ import { Card, CardContent } from '@/components/ui/card';
 import dynamic from 'next/dynamic';
 import { useMemo } from 'react';
 import 'leaflet/dist/leaflet.css';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import { Icon } from 'leaflet';
 import type { HistoryEntry } from '@/lib/types';
 import { historyData, nearbyIssuesData } from '@/lib/data';
+import { Icon } from 'leaflet';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 
 const allIssues = [...historyData, ...nearbyIssuesData];
 
@@ -28,44 +28,43 @@ const getIcon = (status: HistoryEntry['status']) => {
 };
 
 const LeafletMap = () => {
-    const position: [number, number] = [40.7128, -74.006];
-    return (
-        <MapContainer
-            center={position}
-            zoom={14}
-            scrollWheelZoom={true}
-            className="h-[600px] w-full rounded-md z-0"
+  const position: [number, number] = [40.7128, -74.006];
+  return (
+    <MapContainer
+      center={position}
+      zoom={14}
+      scrollWheelZoom={true}
+      className="h-[600px] w-full rounded-md z-0"
+    >
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      {allIssues.map((issue) => (
+        <Marker
+          key={issue.id}
+          position={[issue.lat, issue.lng]}
+          icon={getIcon(issue.status)}
         >
-            <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
-            {allIssues.map((issue) => (
-                <Marker
-                    key={issue.id}
-                    position={[issue.lat, issue.lng]}
-                    icon={getIcon(issue.status)}
-                >
-                    <Popup>
-                        <div className="space-y-1">
-                            <h4 className="font-bold">{issue.description}</h4>
-                            <p className="text-sm">
-                                <span className="font-semibold">Category:</span> {issue.category}
-                            </p>
-                            <p className="text-sm">
-                                <span className="font-semibold">Status:</span> {issue.status}
-                            </p>
-                            <p className="text-sm text-muted-foreground">
-                                Reported on: {issue.dateReported}
-                            </p>
-                        </div>
-                    </Popup>
-                </Marker>
-            ))}
-        </MapContainer>
-    );
+          <Popup>
+            <div className="space-y-1">
+              <h4 className="font-bold">{issue.description}</h4>
+              <p className="text-sm">
+                <span className="font-semibold">Category:</span> {issue.category}
+              </p>
+              <p className="text-sm">
+                <span className="font-semibold">Status:</span> {issue.status}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Reported on: {issue.dateReported}
+              </p>
+            </div>
+          </Popup>
+        </Marker>
+      ))}
+    </MapContainer>
+  );
 };
-
 
 export default function MapPage() {
   const Map = useMemo(
