@@ -17,7 +17,7 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { historyData, nearbyIssuesData } from '@/lib/data';
+import { historyData } from '@/lib/data';
 import type { HistoryEntry } from '@/lib/types';
 
 export default function HistoryPage() {
@@ -77,18 +77,6 @@ export default function HistoryPage() {
           </CardHeader>
           <CardContent>
             <IssueTable issues={historyData} />
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Nearby Issues</CardTitle>
-            <CardDescription>
-              Issues reported by others in your vicinity.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <IssueTable issues={nearbyIssuesData} />
           </CardContent>
         </Card>
       </div>

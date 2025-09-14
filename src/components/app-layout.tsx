@@ -20,7 +20,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <div className="flex items-center gap-2">
             <Logo className="h-7 w-7 text-primary" />
-            <span className="text-lg font-bold font-headline">CivicReport</span>
+            <span className="text-lg font-bold font-headline">UrbanEYE</span>
           </div>
         </SidebarHeader>
         <SidebarContent>

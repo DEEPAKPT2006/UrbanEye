@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Urbanist } from 'next/font/google';
 
 export const metadata: Metadata = {
-  title: 'CivicReport',
+  title: 'UrbanEYE',
   description: 'Report and track civic issues in your community.',
 };
 

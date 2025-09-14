@@ -15,7 +15,7 @@ export default function HomePage() {
           Empowering Communities, One Report at a Time
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          CivicReport is your direct line to making your neighborhood a better place. Report issues, track progress, and see the impact of your contributions.
+          UrbanEYE is your direct line to making your neighborhood a better place. Report issues, track progress, and see the impact of your contributions.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button asChild size="lg">
@@ -75,7 +75,7 @@ export default function HomePage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Image src="/logo.svg" alt="CivicReport" width={24} height={24} className="dark:invert" />
+              <Image src="/logo.svg" alt="UrbanEYE" width={24} height={24} className="dark:invert" />
               See Your Impact
             </CardTitle>
           </CardHeader>

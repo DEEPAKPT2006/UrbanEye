@@ -11,6 +11,7 @@ import {
   Megaphone,
   History,
   Home,
+  Users,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -21,6 +22,7 @@ const navItems = [
   { href: '/map', icon: Map, label: 'Live Map' },
   { href: '/report', icon: Megaphone, label: 'Report Issue' },
   { href: '/history', icon: History, label: 'My Issues' },
+  { href: '/nearby', icon: Users, label: 'Nearby Issues' },
 ];
 
 export function SidebarNav() {
