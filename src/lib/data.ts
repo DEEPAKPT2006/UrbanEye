@@ -54,3 +54,27 @@ export const historyData: HistoryEntry[] = [
     status: 'Resolved',
   },
 ];
+
+export const nearbyIssuesData: HistoryEntry[] = [
+  {
+    id: 'CIV-00125',
+    description: 'Damaged sidewalk on Maple Ave',
+    category: 'Sidewalks',
+    dateReported: '2024-06-29',
+    status: 'Pending',
+  },
+  {
+    id: 'CIV-00119',
+    description: 'Abandoned vehicle on Pine Street',
+    category: 'Vehicles',
+    dateReported: '2024-06-24',
+    status: 'In Progress',
+  },
+  {
+    id: 'CIV-00118',
+    description: 'Loud noise complaint near downtown',
+    category: 'Noise',
+    dateReported: '2024-06-23',
+    status: 'Resolved',
+  },
+];
