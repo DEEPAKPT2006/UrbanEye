@@ -7,7 +7,6 @@ import {
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
-  Map,
   Megaphone,
   History,
   Home,
@@ -19,7 +18,6 @@ import { usePathname } from 'next/navigation';
 const navItems = [
   { href: '/home', icon: Home, label: 'Home' },
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/map', icon: Map, label: 'Live Map' },
   { href: '/report', icon: Megaphone, label: 'Report Issue' },
   { href: '/history', icon: History, label: 'My Issues' },
   { href: '/nearby', icon: Users, label: 'Nearby Issues' },
