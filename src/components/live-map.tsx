@@ -5,6 +5,7 @@ import { Icon } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { HistoryEntry } from '@/lib/types';
 import { historyData, nearbyIssuesData } from '@/lib/data';
+import { useEffect, useState } from 'react';
 
 const allIssues = [...historyData, ...nearbyIssuesData];
 
@@ -24,7 +25,16 @@ const getIcon = (status: HistoryEntry['status']) => {
 };
 
 export default function LiveMap() {
+  const [isMounted, setIsMounted] = useState(false);
   const position: [number, number] = [40.7128, -74.006]; // Centered on NYC for demo
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return null; // Or a loading spinner
+  }
 
   return (
     <MapContainer
