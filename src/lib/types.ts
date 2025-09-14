@@ -5,13 +5,6 @@ export type StatCardData = {
   icon: React.ElementType;
 };
 
-export type Task = {
-  id: string;
-  title: string;
-  location: string;
-  items: { id: string; label: string; checked: boolean }[];
-};
-
 export type LeaderboardEntry = {
   rank: number;
   reporter: {

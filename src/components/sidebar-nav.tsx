@@ -8,10 +8,10 @@ import {
 import {
   LayoutDashboard,
   Map,
-  ListChecks,
   Megaphone,
   Sparkles,
   Trophy,
+  ListTodo,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -19,7 +19,6 @@ import { usePathname } from 'next/navigation';
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/map', icon: Map, label: 'Live Map' },
-  { href: '/tasks', icon: ListChecks, label: 'Field Tasks' },
   { href: '/report', icon: Megaphone, label: 'Report Issue' },
   { href: '/assess-priority', icon: Sparkles, label: 'Assess Priority' },
   { href: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
