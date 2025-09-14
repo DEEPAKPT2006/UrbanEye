@@ -9,7 +9,6 @@ import {
   LayoutDashboard,
   Map,
   Megaphone,
-  Trophy,
   History,
   Home,
 } from 'lucide-react';
@@ -22,7 +21,6 @@ const navItems = [
   { href: '/map', icon: Map, label: 'Live Map' },
   { href: '/report', icon: Megaphone, label: 'Report Issue' },
   { href: '/history', icon: History, label: 'History' },
-  { href: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
 ];
 
 export function SidebarNav() {
