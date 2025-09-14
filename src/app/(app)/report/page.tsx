@@ -114,7 +114,7 @@ export default function ReportPage() {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="How severe is the issue?" />
-                        </Trigger>
+                        </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="low">Low - Minor inconvenience</SelectItem>
