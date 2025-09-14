@@ -14,8 +14,8 @@ export default function MapPage() {
       <Card>
         <CardContent className="p-8 flex flex-col items-center justify-center min-h-[400px] text-center">
             <Info className="h-12 w-12 text-muted-foreground mb-4" />
-          <h3 className="text-xl font-semibold mb-2">Map Feature Removed</h3>
-          <p className="text-muted-foreground">The interactive map has been removed from this page.</p>
+          <h3 className="text-xl font-semibold mb-2">Map Feature Coming Soon</h3>
+          <p className="text-muted-foreground">The interactive map feature is under development.</p>
         </CardContent>
       </Card>
     </>
