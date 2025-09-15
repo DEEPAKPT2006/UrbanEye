@@ -36,6 +36,7 @@ const reportSchema = z.object({
 export default function ReportPage() {
   const { toast } = useToast();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [locationFromImage, setLocationFromImage] = useState(false);
   const router = useRouter();
 
   const form = useForm<z.infer<typeof reportSchema>>({
@@ -49,17 +50,34 @@ export default function ReportPage() {
 
   function onSubmit(values: z.infer<typeof reportSchema>) {
     console.log(values);
-    toast({
-      title: 'Issue Reported!',
-      description: 'Thank you for helping improve your community.',
-      variant: 'default',
-      className: 'bg-accent text-accent-foreground border-accent',
-    });
+
+    if (locationFromImage) {
+      toast({
+        title: 'Issue Reported!',
+        description: 'Your report with GPS data has been submitted.',
+        action: (
+          <Button variant="outline" size="sm" onClick={() => router.push('/map')}>
+            <MapPin className="mr-2" />
+            View on Map
+          </Button>
+        ),
+      });
+    } else {
+      toast({
+        title: 'Issue Reported!',
+        description: 'Thank you for helping improve your community.',
+        variant: 'default',
+        className: 'bg-accent text-accent-foreground border-accent',
+      });
+    }
+
     form.reset();
     setImagePreview(null);
+    setLocationFromImage(false);
   }
 
   function handleGetLocation() {
+    setLocationFromImage(false);
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -111,18 +129,14 @@ export default function ReportPage() {
 
         form.setValue('location', locationString);
         localStorage.setItem('newIssueLocation', JSON.stringify({ lat: latitude, lng: longitude }));
+        setLocationFromImage(true);
         
         toast({
           title: 'GPS Data Found!',
-          description: `Location set to: ${locationString}`,
-          action: (
-            <Button variant="outline" size="sm" onClick={() => router.push('/map')}>
-              <MapPin className="mr-2" />
-              View on Map
-            </Button>
-          ),
+          description: `Location has been set from image.`,
         });
       } else {
+        setLocationFromImage(false);
         toast({
           variant: 'default',
           title: 'Image Selected',
