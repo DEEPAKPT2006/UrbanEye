@@ -173,6 +173,37 @@ export default function ReportPage() {
                   </FormItem>
                 )}
               />
+               <FormItem>
+                <FormLabel>Attachments</FormLabel>
+                <FormControl>
+                  <Input type="file" className="hidden" id="file-upload" accept="image/jpeg, image/png" onChange={handleImageUpload} />
+                </FormControl>
+                <div className="flex gap-2">
+                  <Button asChild variant="outline" type="button">
+                    <Label htmlFor="file-upload" className="cursor-pointer flex items-center">
+                      <Paperclip className="h-4 w-4 mr-2" />
+                      Upload Image with GPS
+                    </Label>
+                  </Button>
+                  <Button variant="outline" type="button">
+                    <Mic className="h-4 w-4 mr-2" />
+                    Record Voice Note
+                  </Button>
+                </div>
+                {imagePreview ? (
+                  <div className="mt-4 relative w-full max-w-xs aspect-video rounded-md border p-2">
+                    <Image src={imagePreview} alt="Image preview" fill className="object-contain" />
+                  </div>
+                ) : (
+                  <div className="mt-4 flex items-center gap-2 text-muted-foreground border border-dashed rounded-lg p-8 justify-center">
+                    <ImageIcon className="h-8 w-8" />
+                    <p>Image preview will appear here</p>
+                  </div>
+                )}
+                <FormDescription>
+                  You can upload a JPEG or PNG image. If the image has GPS data, the location will be automatically filled.
+                </FormDescription>
+              </FormItem>
               <FormField
                 control={form.control}
                 name="location"
@@ -214,37 +245,6 @@ export default function ReportPage() {
                   </FormItem>
                 )}
               />
-              <FormItem>
-                <FormLabel>Attachments</FormLabel>
-                <FormControl>
-                  <Input type="file" className="hidden" id="file-upload" accept="image/jpeg, image/png" onChange={handleImageUpload} />
-                </FormControl>
-                <div className="flex gap-2">
-                  <Button asChild variant="outline" type="button">
-                    <Label htmlFor="file-upload" className="cursor-pointer flex items-center">
-                      <Paperclip className="h-4 w-4 mr-2" />
-                      Upload Image with GPS
-                    </Label>
-                  </Button>
-                  <Button variant="outline" type="button">
-                    <Mic className="h-4 w-4 mr-2" />
-                    Record Voice Note
-                  </Button>
-                </div>
-                {imagePreview ? (
-                  <div className="mt-4 relative w-full max-w-xs aspect-video rounded-md border p-2">
-                    <Image src={imagePreview} alt="Image preview" fill className="object-contain" />
-                  </div>
-                ) : (
-                  <div className="mt-4 flex items-center gap-2 text-muted-foreground border border-dashed rounded-lg p-8 justify-center">
-                    <ImageIcon className="h-8 w-8" />
-                    <p>Image preview will appear here</p>
-                  </div>
-                )}
-                <FormDescription>
-                  You can upload a JPEG or PNG image. If the image has GPS data, the location will be automatically filled.
-                </FormDescription>
-              </FormItem>
               <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">
                 Submit Report
               </Button>
