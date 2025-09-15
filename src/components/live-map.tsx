@@ -65,9 +65,6 @@ export default function LiveMap() {
             </div>`
           )
           .openPopup();
-        
-        // Clean up localStorage after use
-        localStorage.removeItem('newIssueLocation');
       }
     }
 
