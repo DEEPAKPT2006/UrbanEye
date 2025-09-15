@@ -17,10 +17,18 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { nearbyIssuesData } from '@/lib/data';
 import type { HistoryEntry } from '@/lib/types';
+import { useEffect, useState } from 'react';
 
 export default function NearbyIssuesPage() {
+    const [nearbyIssues, setNearbyIssues] = useState<HistoryEntry[]>([]);
+
+    useEffect(() => {
+        // In a real app, you'd fetch this based on the user's location.
+        // For now, we'll just show an empty list.
+        setNearbyIssues([]);
+      }, []);
+
   const getStatusBadge = (status: string) => {
     switch (status.toLowerCase()) {
       case 'resolved':
@@ -46,7 +54,7 @@ export default function NearbyIssuesPage() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {issues.map((entry) => (
+        {issues.length > 0 ? issues.map((entry) => (
           <TableRow key={entry.id}>
             <TableCell className="font-mono text-muted-foreground">{entry.id}</TableCell>
             <TableCell className="font-medium">{entry.description}</TableCell>
@@ -56,7 +64,13 @@ export default function NearbyIssuesPage() {
               {getStatusBadge(entry.status)}
             </TableCell>
           </TableRow>
-        ))}
+        )) : (
+            <TableRow>
+                <TableCell colSpan={5} className="text-center text-muted-foreground py-8">
+                    No nearby issues have been reported.
+                </TableCell>
+            </TableRow>
+        )}
       </TableBody>
     </Table>
   );
@@ -75,7 +89,7 @@ export default function NearbyIssuesPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <IssueTable issues={nearbyIssuesData} />
+          <IssueTable issues={nearbyIssues} />
         </CardContent>
       </Card>
     </>

@@ -17,7 +17,6 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { historyData } from '@/lib/data';
 import type { HistoryEntry } from '@/lib/types';
 import { useEffect, useState } from 'react';
 
@@ -27,7 +26,7 @@ export default function HistoryPage() {
   useEffect(() => {
     const userReportedIssues = JSON.parse(localStorage.getItem('userReportedIssues') || '[]') as HistoryEntry[];
     // Combine hardcoded data with user-reported issues. User issues will be at the top.
-    setAllIssues([...userReportedIssues, ...historyData]);
+    setAllIssues([...userReportedIssues]);
   }, []);
 
   const getStatusBadge = (status: string) => {
