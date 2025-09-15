@@ -32,12 +32,12 @@ export default function LiveMap() {
   const mapInstanceRef = useRef<L.Map | null>(null);
 
   useEffect(() => {
-    // Only initialize the map if the ref is available and a map instance doesn't exist
     if (mapRef.current && !mapInstanceRef.current) {
         let position: [number, number] = [40.7128, -74.006]; // Default to NYC
         let zoom = 13;
 
         const newIssueLocationStr = localStorage.getItem('newIssueLocation');
+        const popupShown = sessionStorage.getItem('newIssuePopupShown');
         
         if (newIssueLocationStr) {
             const newIssueLocation = JSON.parse(newIssueLocationStr);
@@ -53,29 +53,31 @@ export default function LiveMap() {
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
 
-      // Add marker for new issue if it exists
       if (newIssueLocationStr) {
         const newIssueLocation = JSON.parse(newIssueLocationStr);
-        L.marker([newIssueLocation.lat, newIssueLocation.lng], { icon: newIssueIcon })
+        const marker = L.marker([newIssueLocation.lat, newIssueLocation.lng], { icon: newIssueIcon })
           .addTo(map)
           .bindPopup(
             `<div class="font-sans">
                 <h4 class="font-bold">New Issue Location</h4>
-                <p>Location from uploaded image.</p>
+                <p>Location from your recent report.</p>
             </div>`
-          )
-          .openPopup();
+          );
+
+        if (!popupShown) {
+            marker.openPopup();
+            sessionStorage.setItem('newIssuePopupShown', 'true');
+        }
       }
     }
 
-    // Cleanup function to destroy the map instance when the component unmounts
     return () => {
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
       }
     };
-  }, []); // Empty dependency array ensures this effect runs only once
+  }, []); 
 
   return <div ref={mapRef} className="h-full w-full rounded-lg" />;
 }
