@@ -23,6 +23,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { Crosshair, Paperclip, Mic, Image as ImageIcon } from 'lucide-react';
 import Image from 'next/image';
+import EXIF from 'exif-js';
 
 const reportSchema = z.object({
   description: z.string().min(10, 'Please provide a more detailed description.'),
@@ -58,31 +59,64 @@ export default function ReportPage() {
   }
 
   function handleGetLocation() {
-    form.setValue('location', '123 Main St, Anytown, USA');
-    toast({
-      description: 'Location captured successfully.',
-    });
-  }
-  
-  async function handleImageUpload(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-
-      // TODO: User will provide code to extract GPS coordinates
-      console.log("Image uploaded, ready for GPS extraction.");
-      // Example of where you might set the location value:
-      // const coords = await extractGpsFromImage(file);
-      // if (coords) {
-      //   form.setValue('location', `${coords.lat}, ${coords.lng}`);
-      //   toast({ description: "GPS coordinates extracted from image."});
-      // }
+    // Basic geolocation fallback
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        const { latitude, longitude } = position.coords;
+        form.setValue('location', `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`);
+        toast({ description: 'Location captured successfully.' });
+      }, () => {
+        toast({ variant: 'destructive', description: 'Could not get location. Please enter manually.' });
+      });
+    } else {
+       toast({ variant: 'destructive', description: 'Geolocation is not supported by your browser.' });
     }
   }
+
+  function handleImageUpload(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    // Set image preview
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setImagePreview(reader.result as string);
+    };
+    reader.readAsDataURL(file);
+
+    // GPS Extraction Logic
+    EXIF.getData(file as any, function (this: any) {
+      const lat = EXIF.getTag(this, 'GPSLatitude');
+      const lon = EXIF.getTag(this, 'GPSLongitude');
+      const latRef = EXIF.getTag(this, 'GPSLatitudeRef');
+      const lonRef = EXIF.getTag(this, 'GPSLongitudeRef');
+
+      if (lat && lon && latRef && lonRef) {
+        const convertDMSToDD = (dms: number[], ref: string): number => {
+          let dd = dms[0] + dms[1] / 60 + dms[2] / 3600;
+          if (ref === 'S' || ref === 'W') {
+            dd = dd * -1;
+          }
+          return dd;
+        };
+
+        const latitude = convertDMSToDD(lat, latRef);
+        const longitude = convertDMSToDD(lon, lonRef);
+
+        form.setValue('location', `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`);
+        toast({
+          description: 'GPS coordinates extracted from image.',
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'GPS Data Not Found',
+          description: 'No GPS data was found in the uploaded image. Please enter location manually or use Auto-GPS.',
+        });
+      }
+    });
+  }
+
 
   return (
     <>
@@ -140,7 +174,7 @@ export default function ReportPage() {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="How severe is the issue?" />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="low">Low - Minor inconvenience</SelectItem>
