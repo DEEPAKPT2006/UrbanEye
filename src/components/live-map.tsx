@@ -2,9 +2,7 @@
 
 import 'leaflet/dist/leaflet.css';
 import L, { Icon } from 'leaflet';
-import { useEffect, useRef, useState } from 'react';
-import { historyData, nearbyIssuesData } from '@/lib/data';
-import type { HistoryEntry } from '@/lib/types';
+import { useEffect, useRef } from 'react';
 
 // This is to fix the default icon issue with Leaflet in React
 const defaultIcon = new Icon({
