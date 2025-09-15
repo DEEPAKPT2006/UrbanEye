@@ -21,8 +21,10 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Crosshair, Paperclip, Mic, Image as ImageIcon } from 'lucide-react';
+import { Crosshair, Paperclip, Mic, Image as ImageIcon, MapPin } from 'lucide-react';
 import Image from 'next/image';
+import EXIF from 'exif-js';
+import { useRouter } from 'next/navigation';
 
 const reportSchema = z.object({
   description: z.string().min(10, 'Please provide a more detailed description.'),
@@ -34,6 +36,7 @@ const reportSchema = z.object({
 export default function ReportPage() {
   const { toast } = useToast();
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof reportSchema>>({
     resolver: zodResolver(reportSchema),
@@ -61,7 +64,9 @@ export default function ReportPage() {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
-          form.setValue('location', `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`);
+          const locationString = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+          form.setValue('location', locationString);
+          localStorage.setItem('newIssueLocation', JSON.stringify({ lat: latitude, lng: longitude }));
           toast({ description: 'Location captured successfully.' });
         },
         () => {
@@ -73,18 +78,57 @@ export default function ReportPage() {
     }
   }
 
+  function convertDMSToDD(dms: number[], ref: string) {
+    let dd = dms[0] + dms[1] / 60 + dms[2] / 3600;
+    if (ref === 'S' || ref === 'W') {
+      dd = dd * -1;
+    }
+    return dd;
+  }
+
   function handleImageUpload(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
 
+    // Set image preview
     const reader = new FileReader();
     reader.onloadend = () => {
       setImagePreview(reader.result as string);
     };
     reader.readAsDataURL(file);
 
-    toast({
-      description: 'Image selected for upload.',
+    // Extract EXIF data
+    EXIF.getData(file, function (this: any) {
+      const lat = EXIF.getTag(this, 'GPSLatitude');
+      const lon = EXIF.getTag(this, 'GPSLongitude');
+      const latRef = EXIF.getTag(this, 'GPSLatitudeRef');
+      const lonRef = EXIF.getTag(this, 'GPSLongitudeRef');
+
+      if (lat && lon && latRef && lonRef) {
+        const latitude = convertDMSToDD(lat, latRef);
+        const longitude = convertDMSToDD(lon, lonRef);
+        const locationString = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+
+        form.setValue('location', locationString);
+        localStorage.setItem('newIssueLocation', JSON.stringify({ lat: latitude, lng: longitude }));
+        
+        toast({
+          title: 'GPS Data Found!',
+          description: `Location set to: ${locationString}`,
+          action: (
+            <Button variant="outline" size="sm" onClick={() => router.push('/map')}>
+              <MapPin className="mr-2" />
+              View on Map
+            </Button>
+          ),
+        });
+      } else {
+        toast({
+          variant: 'default',
+          title: 'Image Selected',
+          description: 'No GPS data found in this image. Please enter location manually.',
+        });
+      }
     });
   }
 
@@ -123,7 +167,7 @@ export default function ReportPage() {
                     <FormLabel>Location</FormLabel>
                     <div className="flex gap-2">
                       <FormControl>
-                        <Input placeholder="e.g., Corner of Main St & 2nd Ave" {...field} />
+                        <Input placeholder="e.g., Corner of Main St & 2nd Ave, or GPS from image" {...field} />
                       </FormControl>
                       <Button type="button" variant="outline" onClick={handleGetLocation}>
                         <Crosshair className="h-4 w-4 mr-2" />
@@ -165,7 +209,7 @@ export default function ReportPage() {
                   <Button asChild variant="outline" type="button">
                     <Label htmlFor="file-upload" className="cursor-pointer flex items-center">
                       <Paperclip className="h-4 w-4 mr-2" />
-                      Upload Image
+                      Upload Image with GPS
                     </Label>
                   </Button>
                   <Button variant="outline" type="button">
@@ -184,7 +228,7 @@ export default function ReportPage() {
                   </div>
                 )}
                 <FormDescription>
-                  You can upload a JPEG or PNG image as an attachment.
+                  You can upload a JPEG or PNG image. If the image has GPS data, the location will be automatically filled.
                 </FormDescription>
               </FormItem>
               <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">
