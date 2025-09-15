@@ -19,8 +19,17 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { historyData } from '@/lib/data';
 import type { HistoryEntry } from '@/lib/types';
+import { useEffect, useState } from 'react';
 
 export default function HistoryPage() {
+  const [allIssues, setAllIssues] = useState<HistoryEntry[]>([]);
+
+  useEffect(() => {
+    const userReportedIssues = JSON.parse(localStorage.getItem('userReportedIssues') || '[]') as HistoryEntry[];
+    // Combine hardcoded data with user-reported issues. User issues will be at the top.
+    setAllIssues([...userReportedIssues, ...historyData]);
+  }, []);
+
   const getStatusBadge = (status: string) => {
     switch (status.toLowerCase()) {
       case 'resolved':
@@ -76,10 +85,11 @@ export default function HistoryPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <IssueTable issues={historyData} />
+            <IssueTable issues={allIssues} />
           </CardContent>
         </Card>
       </div>
     </>
   );
 }
+    

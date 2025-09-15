@@ -23,11 +23,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { Crosshair, Paperclip, Mic, Image as ImageIcon, MapPin } from 'lucide-react';
 import Image from 'next/image';
-import EXIF from 'exif-js';
 import { useRouter } from 'next/navigation';
+import EXIF from 'exif-js';
+import type { HistoryEntry } from '@/lib/types';
+
 
 const reportSchema = z.object({
   description: z.string().min(10, 'Please provide a more detailed description.'),
+  category: z.string().min(3, 'Please select a category.'),
   location: z.string().min(3, 'Please provide a location.'),
   severity: z.enum(['low', 'medium', 'high']),
   attachment: z.any().optional(),
@@ -44,14 +47,36 @@ export default function ReportPage() {
     defaultValues: {
       description: '',
       location: '',
+      category: 'Potholes',
       severity: 'medium',
     },
   });
 
   function onSubmit(values: z.infer<typeof reportSchema>) {
-    console.log(values);
+    // Create a new issue entry
+    const newIssue: HistoryEntry = {
+      id: `CIV-${Math.floor(Math.random() * 90000) + 10000}`,
+      description: values.description,
+      category: values.category,
+      dateReported: new Date().toISOString().split('T')[0],
+      status: 'Pending',
+      lat: 0,
+      lng: 0,
+    };
+    
+    // Add lat/lng from location string if possible
+    const coords = values.location.split(',').map(coord => parseFloat(coord.trim()));
+    if (coords.length === 2 && !isNaN(coords[0]) && !isNaN(coords[1])) {
+      newIssue.lat = coords[0];
+      newIssue.lng = coords[1];
+    }
+    
+    // Save to localStorage
+    const existingIssues = JSON.parse(localStorage.getItem('userReportedIssues') || '[]') as HistoryEntry[];
+    localStorage.setItem('userReportedIssues', JSON.stringify([newIssue, ...existingIssues]));
 
-    if (locationFromImage) {
+    if (locationFromImage && newIssue.lat && newIssue.lng) {
+      localStorage.setItem('newIssueLocation', JSON.stringify({ lat: newIssue.lat, lng: newIssue.lng }));
       toast({
         title: 'Issue Reported!',
         description: 'Your report with GPS data has been submitted.',
@@ -84,7 +109,6 @@ export default function ReportPage() {
           const { latitude, longitude } = position.coords;
           const locationString = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
           form.setValue('location', locationString);
-          localStorage.setItem('newIssueLocation', JSON.stringify({ lat: latitude, lng: longitude }));
           toast({ description: 'Location captured successfully.' });
         },
         () => {
@@ -108,14 +132,12 @@ export default function ReportPage() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    // Set image preview
     const reader = new FileReader();
     reader.onloadend = () => {
       setImagePreview(reader.result as string);
     };
     reader.readAsDataURL(file);
 
-    // Extract EXIF data
     EXIF.getData(file, function (this: any) {
       const lat = EXIF.getTag(this, 'GPSLatitude');
       const lon = EXIF.getTag(this, 'GPSLongitude');
@@ -128,7 +150,6 @@ export default function ReportPage() {
         const locationString = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
 
         form.setValue('location', locationString);
-        localStorage.setItem('newIssueLocation', JSON.stringify({ lat: latitude, lng: longitude }));
         setLocationFromImage(true);
         
         toast({
@@ -173,7 +194,7 @@ export default function ReportPage() {
                   </FormItem>
                 )}
               />
-               <FormItem>
+              <FormItem>
                 <FormLabel>Attachments</FormLabel>
                 <FormControl>
                   <Input type="file" className="hidden" id="file-upload" accept="image/jpeg, image/png" onChange={handleImageUpload} />
@@ -223,6 +244,34 @@ export default function ReportPage() {
                   </FormItem>
                 )}
               />
+               <FormField
+                control={form.control}
+                name="category"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Category</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select an issue category" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="Potholes">Potholes</SelectItem>
+                        <SelectItem value="Streetlights">Streetlights</SelectItem>
+                        <SelectItem value="Graffiti">Graffiti</SelectItem>
+                        <SelectItem value="Trash">Trash</SelectItem>
+                        <SelectItem value="Broken Signals">Broken Signals</SelectItem>
+                        <SelectItem value="Sidewalks">Sidewalks</SelectItem>
+                        <SelectItem value="Vehicles">Vehicles</SelectItem>
+                        <SelectItem value="Noise">Noise</SelectItem>
+                         <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name="severity"
@@ -255,3 +304,4 @@ export default function ReportPage() {
     </>
   );
 }
+    

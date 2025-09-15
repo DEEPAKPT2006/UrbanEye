@@ -54,8 +54,9 @@ export default function LiveMap() {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
-
-      const allIssues: HistoryEntry[] = [...historyData, ...nearbyIssuesData];
+      
+      const userReportedIssues = JSON.parse(localStorage.getItem('userReportedIssues') || '[]') as HistoryEntry[];
+      const allIssues: HistoryEntry[] = [...historyData, ...nearbyIssuesData, ...userReportedIssues];
 
       allIssues.forEach(issue => {
         if (issue.lat && issue.lng) {
@@ -99,3 +100,4 @@ export default function LiveMap() {
 
   return <div ref={mapRef} className="h-full w-full rounded-lg" />;
 }
+    
