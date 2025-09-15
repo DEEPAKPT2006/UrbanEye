@@ -3,6 +3,8 @@
 import 'leaflet/dist/leaflet.css';
 import L, { Icon } from 'leaflet';
 import { useEffect, useRef } from 'react';
+import { historyData, nearbyIssuesData } from '@/lib/data';
+import type { HistoryEntry } from '@/lib/types';
 
 // This is to fix the default icon issue with Leaflet in React
 const defaultIcon = new Icon({
@@ -53,6 +55,22 @@ export default function LiveMap() {
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(map);
 
+      const allIssues: HistoryEntry[] = [...historyData, ...nearbyIssuesData];
+
+      allIssues.forEach(issue => {
+        if (issue.lat && issue.lng) {
+          L.marker([issue.lat, issue.lng], { icon: defaultIcon })
+            .addTo(map)
+            .bindPopup(
+              `<div class="font-sans">
+                  <h4 class="font-bold">${issue.category}</h4>
+                  <p>${issue.description}</p>
+                  <p class="text-sm text-gray-500">Status: ${issue.status}</p>
+              </div>`
+            );
+        }
+      });
+      
       if (newIssueLocationStr) {
         const newIssueLocation = JSON.parse(newIssueLocationStr);
         const marker = L.marker([newIssueLocation.lat, newIssueLocation.lng], { icon: newIssueIcon })
