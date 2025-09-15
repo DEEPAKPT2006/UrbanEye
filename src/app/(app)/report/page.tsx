@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -20,7 +21,8 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Crosshair, Paperclip, Mic } from 'lucide-react';
+import { Crosshair, Paperclip, Mic, Image as ImageIcon } from 'lucide-react';
+import Image from 'next/image';
 
 const reportSchema = z.object({
   description: z.string().min(10, 'Please provide a more detailed description.'),
@@ -31,6 +33,8 @@ const reportSchema = z.object({
 
 export default function ReportPage() {
   const { toast } = useToast();
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+
   const form = useForm<z.infer<typeof reportSchema>>({
     resolver: zodResolver(reportSchema),
     defaultValues: {
@@ -42,6 +46,7 @@ export default function ReportPage() {
 
   function onSubmit(values: z.infer<typeof reportSchema>) {
     console.log(values);
+    // Here we would also handle the submission of the extracted coordinates
     toast({
       title: 'Issue Reported!',
       description: 'Thank you for helping improve your community.',
@@ -49,6 +54,7 @@ export default function ReportPage() {
       className: 'bg-accent text-accent-foreground border-accent',
     });
     form.reset();
+    setImagePreview(null);
   }
 
   function handleGetLocation() {
@@ -56,6 +62,26 @@ export default function ReportPage() {
     toast({
       description: 'Location captured successfully.',
     });
+  }
+  
+  async function handleImageUpload(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+
+      // TODO: User will provide code to extract GPS coordinates
+      console.log("Image uploaded, ready for GPS extraction.");
+      // Example of where you might set the location value:
+      // const coords = await extractGpsFromImage(file);
+      // if (coords) {
+      //   form.setValue('location', `${coords.lat}, ${coords.lng}`);
+      //   toast({ description: "GPS coordinates extracted from image."});
+      // }
+    }
   }
 
   return (
@@ -93,7 +119,7 @@ export default function ReportPage() {
                     <FormLabel>Location</FormLabel>
                     <div className="flex gap-2">
                       <FormControl>
-                        <Input placeholder="e.g., Corner of Main St & 2nd Ave" {...field} />
+                        <Input placeholder="e.g., Corner of Main St & 2nd Ave or GPS from image" {...field} />
                       </FormControl>
                       <Button type="button" variant="outline" onClick={handleGetLocation}>
                         <Crosshair className="h-4 w-4 mr-2" />
@@ -128,8 +154,8 @@ export default function ReportPage() {
               />
               <FormItem>
                 <FormLabel>Attachments</FormLabel>
-                <FormControl>
-                  <Input type="file" className="hidden" id="file-upload" />
+                 <FormControl>
+                  <Input type="file" className="hidden" id="file-upload" accept="image/jpeg, image/png" onChange={handleImageUpload} />
                 </FormControl>
                 <div className="flex gap-2">
                     <Button asChild variant="outline" type="button">
@@ -143,8 +169,18 @@ export default function ReportPage() {
                         Record Voice Note
                     </Button>
                 </div>
+                 {imagePreview ? (
+                  <div className="mt-4 relative w-full max-w-xs aspect-video rounded-md border p-2">
+                    <Image src={imagePreview} alt="Image preview" fill className="object-contain" />
+                  </div>
+                ) : (
+                   <div className="mt-4 flex items-center gap-2 text-muted-foreground border border-dashed rounded-lg p-8 justify-center">
+                     <ImageIcon className="h-8 w-8" />
+                     <p>Image preview will appear here</p>
+                    </div>
+                )}
                 <FormDescription>
-                    You can upload an image or record a short voice note (max 30s).
+                    Upload a JPEG or PNG image to automatically extract GPS data.
                 </FormDescription>
               </FormItem>
               <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">
