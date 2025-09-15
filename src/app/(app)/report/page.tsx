@@ -23,7 +23,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { Crosshair, Paperclip, Mic, Image as ImageIcon } from 'lucide-react';
 import Image from 'next/image';
-import EXIF from 'exif-js';
 
 const reportSchema = z.object({
   description: z.string().min(10, 'Please provide a more detailed description.'),
@@ -47,7 +46,6 @@ export default function ReportPage() {
 
   function onSubmit(values: z.infer<typeof reportSchema>) {
     console.log(values);
-    // Here we would also handle the submission of the extracted coordinates
     toast({
       title: 'Issue Reported!',
       description: 'Thank you for helping improve your community.',
@@ -59,17 +57,19 @@ export default function ReportPage() {
   }
 
   function handleGetLocation() {
-    // Basic geolocation fallback
     if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition((position) => {
-        const { latitude, longitude } = position.coords;
-        form.setValue('location', `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`);
-        toast({ description: 'Location captured successfully.' });
-      }, () => {
-        toast({ variant: 'destructive', description: 'Could not get location. Please enter manually.' });
-      });
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          form.setValue('location', `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`);
+          toast({ description: 'Location captured successfully.' });
+        },
+        () => {
+          toast({ variant: 'destructive', description: 'Could not get location. Please enter manually.' });
+        }
+      );
     } else {
-       toast({ variant: 'destructive', description: 'Geolocation is not supported by your browser.' });
+      toast({ variant: 'destructive', description: 'Geolocation is not supported by your browser.' });
     }
   }
 
@@ -77,46 +77,16 @@ export default function ReportPage() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    // Set image preview
     const reader = new FileReader();
     reader.onloadend = () => {
       setImagePreview(reader.result as string);
     };
     reader.readAsDataURL(file);
 
-    // GPS Extraction Logic
-    EXIF.getData(file as any, function (this: any) {
-      const lat = EXIF.getTag(this, 'GPSLatitude');
-      const lon = EXIF.getTag(this, 'GPSLongitude');
-      const latRef = EXIF.getTag(this, 'GPSLatitudeRef');
-      const lonRef = EXIF.getTag(this, 'GPSLongitudeRef');
-
-      if (lat && lon && latRef && lonRef) {
-        const convertDMSToDD = (dms: number[], ref: string): number => {
-          let dd = dms[0] + dms[1] / 60 + dms[2] / 3600;
-          if (ref === 'S' || ref === 'W') {
-            dd = dd * -1;
-          }
-          return dd;
-        };
-
-        const latitude = convertDMSToDD(lat, latRef);
-        const longitude = convertDMSToDD(lon, lonRef);
-
-        form.setValue('location', `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`);
-        toast({
-          description: 'GPS coordinates extracted from image.',
-        });
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'GPS Data Not Found',
-          description: 'No GPS data was found in the uploaded image. Please enter location manually or use Auto-GPS.',
-        });
-      }
+    toast({
+      description: 'Image selected for upload.',
     });
   }
-
 
   return (
     <>
@@ -153,7 +123,7 @@ export default function ReportPage() {
                     <FormLabel>Location</FormLabel>
                     <div className="flex gap-2">
                       <FormControl>
-                        <Input placeholder="e.g., Corner of Main St & 2nd Ave or GPS from image" {...field} />
+                        <Input placeholder="e.g., Corner of Main St & 2nd Ave" {...field} />
                       </FormControl>
                       <Button type="button" variant="outline" onClick={handleGetLocation}>
                         <Crosshair className="h-4 w-4 mr-2" />
@@ -174,7 +144,7 @@ export default function ReportPage() {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="How severe is the issue?" />
-                        </Trigger>
+                        </SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="low">Low - Minor inconvenience</SelectItem>
@@ -188,33 +158,33 @@ export default function ReportPage() {
               />
               <FormItem>
                 <FormLabel>Attachments</FormLabel>
-                 <FormControl>
+                <FormControl>
                   <Input type="file" className="hidden" id="file-upload" accept="image/jpeg, image/png" onChange={handleImageUpload} />
                 </FormControl>
                 <div className="flex gap-2">
-                    <Button asChild variant="outline" type="button">
-                        <Label htmlFor="file-upload" className="cursor-pointer flex items-center">
-                            <Paperclip className="h-4 w-4 mr-2" />
-                            Upload Image
-                        </Label>
-                    </Button>
-                    <Button variant="outline" type="button">
-                        <Mic className="h-4 w-4 mr-2" />
-                        Record Voice Note
-                    </Button>
+                  <Button asChild variant="outline" type="button">
+                    <Label htmlFor="file-upload" className="cursor-pointer flex items-center">
+                      <Paperclip className="h-4 w-4 mr-2" />
+                      Upload Image
+                    </Label>
+                  </Button>
+                  <Button variant="outline" type="button">
+                    <Mic className="h-4 w-4 mr-2" />
+                    Record Voice Note
+                  </Button>
                 </div>
-                 {imagePreview ? (
+                {imagePreview ? (
                   <div className="mt-4 relative w-full max-w-xs aspect-video rounded-md border p-2">
                     <Image src={imagePreview} alt="Image preview" fill className="object-contain" />
                   </div>
                 ) : (
-                   <div className="mt-4 flex items-center gap-2 text-muted-foreground border border-dashed rounded-lg p-8 justify-center">
-                     <ImageIcon className="h-8 w-8" />
-                     <p>Image preview will appear here</p>
-                    </div>
+                  <div className="mt-4 flex items-center gap-2 text-muted-foreground border border-dashed rounded-lg p-8 justify-center">
+                    <ImageIcon className="h-8 w-8" />
+                    <p>Image preview will appear here</p>
+                  </div>
                 )}
                 <FormDescription>
-                    Upload a JPEG or PNG image to automatically extract GPS data.
+                  You can upload a JPEG or PNG image as an attachment.
                 </FormDescription>
               </FormItem>
               <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">
