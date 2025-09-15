@@ -40,14 +40,11 @@ export default function LiveMap() {
         let zoom = 13;
 
         const newIssueLocationStr = localStorage.getItem('newIssueLocation');
-        let newIssueMarker: L.Marker | null = null;
         
         if (newIssueLocationStr) {
             const newIssueLocation = JSON.parse(newIssueLocationStr);
             position = [newIssueLocation.lat, newIssueLocation.lng];
             zoom = 16;
-            
-            // We'll add the marker after the map is created
         }
 
       const map = L.map(mapRef.current).setView(position, zoom);
@@ -74,20 +71,6 @@ export default function LiveMap() {
         // Clean up localStorage after use
         localStorage.removeItem('newIssueLocation');
       }
-
-      const allIssues = [...historyData, ...nearbyIssuesData];
-
-      allIssues.forEach((issue: HistoryEntry) => {
-        L.marker([issue.lat, issue.lng], { icon: defaultIcon })
-          .addTo(map)
-          .bindPopup(
-            `<div class="font-sans">
-                <h4 class="font-bold">${issue.category}</h4>
-                <p>${issue.description}</p>
-                <p class="text-xs text-gray-500">Status: ${issue.status}</p>
-            </div>`
-          );
-      });
     }
 
     // Cleanup function to destroy the map instance when the component unmounts
