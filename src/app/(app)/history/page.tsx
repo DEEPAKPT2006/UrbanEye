@@ -44,11 +44,11 @@ export default function HistoryPage() {
   const getStatusBadge = (status: string) => {
     switch (status.toLowerCase()) {
       case 'resolved':
-        return <Badge variant="secondary" className="bg-green-600/20 text-green-400">Resolved</Badge>;
+        return <Badge variant="secondary" className="bg-green-100 text-green-800">Resolved</Badge>;
       case 'in progress':
-        return <Badge variant="secondary" className="bg-blue-600/20 text-blue-400">In Progress</Badge>;
+        return <Badge variant="secondary" className="bg-blue-100 text-blue-800">In Progress</Badge>;
       case 'pending':
-        return <Badge variant="secondary" className="bg-yellow-600/20 text-yellow-400">Pending</Badge>;
+        return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">Pending</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }

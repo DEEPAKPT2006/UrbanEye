@@ -31,7 +31,7 @@ const chartConfig = {
 
 export function ResponseTimeChart() {
   return (
-    <Card className="border-0 shadow-none">
+    <Card>
       <CardHeader>
         <CardTitle>Avg. Response Time</CardTitle>
         <CardDescription>Average hours to first response by category</CardDescription>

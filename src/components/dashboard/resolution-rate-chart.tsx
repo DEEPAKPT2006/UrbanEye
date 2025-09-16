@@ -26,17 +26,17 @@ import { resolutionRateData } from '@/lib/data';
 const chartConfig = {
   reported: {
     label: 'Reported',
-    color: 'hsl(var(--muted-foreground))',
+    color: 'hsl(var(--secondary))',
   },
   resolved: {
     label: 'Resolved',
-    color: 'hsl(var(--chart-2))',
+    color: 'hsl(var(--primary))',
   },
 };
 
 export function ResolutionRateChart() {
   return (
-    <Card className="border-0 shadow-none">
+    <Card>
       <CardHeader>
         <CardTitle>Resolution Rate</CardTitle>
         <CardDescription>
