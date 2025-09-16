@@ -26,11 +26,11 @@ import { resolutionRateData } from '@/lib/data';
 const chartConfig = {
   reported: {
     label: 'Reported',
-    color: 'hsl(var(--secondary))',
+    color: 'hsl(var(--muted-foreground))',
   },
   resolved: {
     label: 'Resolved',
-    color: 'hsl(var(--primary))',
+    color: 'hsl(var(--chart-2))',
   },
 };
 
