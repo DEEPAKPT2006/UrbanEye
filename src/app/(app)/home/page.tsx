@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <div className="space-y-12">
       <section className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+        <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl font-headline">
           Empowering Communities, One Report at a Time
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
