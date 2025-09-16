@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { Urbanist } from 'next/font/google';
+import { Inter } from 'next/font/google';
 
 export const metadata: Metadata = {
   title: 'UrbanEYE',
   description: 'Report and track civic issues in your community.',
 };
 
-const urbanist = Urbanist({ subsets: ['latin'], variable: '--font-urbanist' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export default function RootLayout({
   children,
@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${urbanist.variable} dark`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} dark`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
       <body>
         {children}
         <Toaster />
