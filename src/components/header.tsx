@@ -19,7 +19,7 @@ export function Header() {
       <div className="flex items-center gap-2 md:hidden">
         <SidebarTrigger />
         <Logo className="h-6 w-6 text-primary" />
-        <span className="font-bold">UrbanEYE</span>
+        <span className="font-bold text-sidebar-primary">UrbanEYE</span>
       </div>
 
       <div className="hidden w-full flex-1 md:block">
