@@ -23,7 +23,7 @@ export default function HomePage() {
               Report an Issue <ArrowRight className="ml-2" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="secondary">
+          <Button asChild size="lg" variant="outline">
             <Link href="/history">
               <History className="mr-2" /> View My Issues
             </Link>
