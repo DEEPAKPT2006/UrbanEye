@@ -77,6 +77,7 @@ export default function ReportPage() {
 
     if (locationFromImage && newIssue.lat && newIssue.lng) {
       localStorage.setItem('newIssueLocation', JSON.stringify({ lat: newIssue.lat, lng: newIssue.lng }));
+      sessionStorage.removeItem('newIssuePopupShown');
       toast({
         title: 'Issue Reported!',
         description: 'Your report with GPS data has been submitted.',
@@ -91,8 +92,7 @@ export default function ReportPage() {
       toast({
         title: 'Issue Reported!',
         description: 'Thank you for helping improve your community.',
-        variant: 'default',
-        className: 'bg-accent text-accent-foreground border-accent',
+        variant: 'default'
       });
     }
 
@@ -194,6 +194,7 @@ export default function ReportPage() {
                   </FormItem>
                 )}
               />
+              
               <FormItem>
                 <FormLabel>Attachments</FormLabel>
                 <FormControl>
@@ -225,6 +226,7 @@ export default function ReportPage() {
                   You can upload a JPEG or PNG image. If the image has GPS data, the location will be automatically filled.
                 </FormDescription>
               </FormItem>
+              
               <FormField
                 control={form.control}
                 name="location"
@@ -294,7 +296,7 @@ export default function ReportPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+              <Button type="submit">
                 Submit Report
               </Button>
             </form>
