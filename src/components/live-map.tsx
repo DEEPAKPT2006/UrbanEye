@@ -34,8 +34,8 @@ export default function LiveMap() {
 
   useEffect(() => {
     if (mapRef.current && !mapInstanceRef.current) {
-        let position: [number, number] = [40.7128, -74.006]; // Default to NYC
-        let zoom = 13;
+        let position: [number, number] = [20.5937, 78.9629]; // Default to India
+        let zoom = 5;
 
         const newIssueLocationStr = localStorage.getItem('newIssueLocation');
         const popupShown = sessionStorage.getItem('newIssuePopupShown');
